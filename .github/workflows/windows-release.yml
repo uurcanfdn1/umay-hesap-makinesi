@@ -1,0 +1,44 @@
+name: Windows build and release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Run tests
+        run: cargo test --locked --target x86_64-pc-windows-msvc
+
+      - name: Build release
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc
+
+      - name: Name executable
+        shell: pwsh
+        run: Copy-Item -LiteralPath "target/x86_64-pc-windows-msvc/release/nova-calculator.exe" -Destination "Umay-Hesap-Makinesi.exe"
+
+      - name: Save build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Umay-Hesap-Makinesi-Windows
+          path: Umay-Hesap-Makinesi.exe
+
+      - name: Publish tagged release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Umay-Hesap-Makinesi.exe
