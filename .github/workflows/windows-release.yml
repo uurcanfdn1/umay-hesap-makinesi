@@ -3,6 +3,8 @@ name: Windows build and release
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "v*"
 
@@ -36,6 +38,29 @@ jobs:
         with:
           name: Umay-Hesap-Makinesi-Windows
           path: Umay-Hesap-Makinesi.exe
+
+      - name: Check first release
+        id: first_release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v0.1.0 --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            "create=false" >> $env:GITHUB_OUTPUT
+          } else {
+            "create=true" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Publish initial release
+        if: github.ref == 'refs/heads/main' && steps.first_release.outputs.create == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          target_commitish: main
+          generate_release_notes: true
+          files: Umay-Hesap-Makinesi.exe
 
       - name: Publish tagged release
         if: startsWith(github.ref, 'refs/tags/v')
