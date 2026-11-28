@@ -46,8 +46,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v0.1.0 --repo $env:GITHUB_REPOSITORY *> $null
-          if ($LASTEXITCODE -eq 0) {
+          $releases = gh release list --repo $env:GITHUB_REPOSITORY --json tagName --limit 100 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub releases could not be listed' }
+          if (@($releases.tagName) -contains 'v0.1.0') {
             "create=false" >> $env:GITHUB_OUTPUT
           } else {
             "create=true" >> $env:GITHUB_OUTPUT
