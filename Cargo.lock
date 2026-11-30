@@ -1865,7 +1865,7 @@ checksum = "a5b8c256fd9471521bcb84c3cdba98921497f1a331cbc15b8030fc63b82050ce"
 
 [[package]]
 name = "nova-calculator"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "eframe",
  "meval",

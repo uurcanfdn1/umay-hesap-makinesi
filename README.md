@@ -1,4 +1,4 @@
-# Umay Hesap Makinesi
+# Hesap Makinesi
 
 Windows için geliştirilmiş, sade ve modern bir hesap makinesi. Günlük işlemlerin yanında bilimsel hesaplamaları da destekler.
 

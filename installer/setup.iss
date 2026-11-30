@@ -1,11 +1,11 @@
-; Umay Hesap Makinesi - classic Windows installation wizard.
+; Hesap Makinesi - classic Windows installation wizard.
 ; Per-user installation: no administrator privileges required.
-#define MyAppName "Umay Hesap Makinesi"
+#define MyAppName "Hesap Makinesi"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.1"
+  #define MyAppVersion "0.1.2"
 #endif
 #define MyAppPublisher "Umay"
-#define MyAppExeName "Umay-Hesap-Makinesi.exe"
+#define MyAppExeName "Hesap-Makinesi.exe"
 #define MyAppURL "https://github.com/uurcanfdn1/umay-hesap-makinesi"
 
 [Setup]
@@ -17,7 +17,7 @@ AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 DefaultDirName={localappdata}\Programs\Umay\Hesap Makinesi
-DefaultGroupName=Umay
+DefaultGroupName=Hesap Makinesi
 DisableDirPage=no
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -26,7 +26,7 @@ WizardStyle=modern
 SetupIconFile=..\assets\calculator.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 OutputDir=..\dist
-OutputBaseFilename=Umay-Hesap-Makinesi-Setup
+OutputBaseFilename=Hesap-Makinesi-Setup
 Compression=lzma
 SolidCompression=yes
 CloseApplications=yes
@@ -43,8 +43,13 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "..\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 
+[InstallDelete]
+Type: files; Name: "{app}\Umay-Hesap-Makinesi.exe"
+Type: files; Name: "{autoprograms}\Umay\Umay Hesap Makinesi.lnk"
+Type: files; Name: "{autodesktop}\Umay Hesap Makinesi.lnk"
+
 [Icons]
-Name: "{autoprograms}\Umay\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
+Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
